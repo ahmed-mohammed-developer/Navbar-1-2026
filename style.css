@@ -1,0 +1,203 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+	/* Colors */
+	--color-primary: #5b7a8a;
+	--color-primary-light: #e8f0f3;
+	--color-primary-dark: #3d5561;
+	--color-text: #2c3e44;
+	--color-text-light: #5f7a84;
+	--color-bg: #fafcfd;
+	--color-bg-alt: #f0f5f7;
+	--color-white: #ffffff;
+	--color-border: #dce6ea;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main, "Tajawal", "Cairo", sans-serif);
+    /* استخدام خط عربي افتراضي في حال لم يتم تعريف --font-main */
+
+    font-size: 1rem;
+    /* حجم خط مناسب للقراءة بالعربية */
+
+    line-height: 1.9;
+    /* زيادة الارتفاع بين الأسطر لأن العربية تحتاج مساحة أكبر للراحة البصرية */
+
+    color: var(--color-text);
+    /* لون النص */
+
+    background-color: var(--color-bg);
+    /* لون الخلفية */
+
+    direction: rtl;
+    /* ضبط اتجاه الصفحة ليكون من اليمين لليسار */
+
+    text-align: right;
+    /* محاذاة النصوص لتناسب المحتوى العربي */
+}
+
+a {
+    color: var(--color-primary);
+    /* لون الروابط الأساسي، يتم جلبه من متغيرات الألوان */
+
+    text-decoration: none;
+    /* إزالة الخط السفلي من الروابط لجعل التصميم أنظف */
+
+    transition: color 0.2s ease;
+    /* إضافة انتقال سلس عند تغيير اللون عند التمرير */
+    cursor: pointer;
+    font-weight: 500;
+}
+
+
+a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    /* إضافة خط سفلي عند التمرير يساعد المستخدم العربي على ملاحظة الرابط بسهولة */
+}
+
+.container {
+    width: 100%;
+    /* الحاوية تمتد بكامل العرض لضمان التوافق مع الشاشات المختلفة */
+
+    max-width: 1200px;
+    /* عرض مناسب جدًا للمواقع العربية — ليس ضيقًا ولا واسعًا أكثر من اللازم */
+
+    margin: 0 auto;
+    /* يجعل الحاوية في المنتصف بشكل متناسق */
+
+    padding: 0 1.5rem;
+    /* زيادة البادنق الجانبي لأن العربية تحتاج مساحة مريحة يمين ويسار */
+}
+
+
+
+.section-label {
+    font-family: "Tajawal", "Cairo", sans-serif;
+    /* استخدام خط عربي واضح في حال لم يتم تعريف الخط الأساسي */
+
+    font-size: 0.85rem;
+    /* تكبير بسيط للخط ليكون أوضح بالعربية */
+
+    font-weight: 600;
+    /* وزن متوسط مناسب للعناوين الصغيرة */
+
+    letter-spacing: 0.05em;
+    /* تقليل التباعد بين الحروف لأن العربية لا تحتاج تباعدًا كبيرًا */
+
+
+    color: var(--color-primary);
+    /* لون العنوان */
+
+    margin-bottom: 1rem;
+    /* زيادة المسافة أسفل العنوان لتوفير فصل بصري واضح قبل المحتوى */
+}
+
+.header {
+    position: fixed;
+    /* تثبيت الهيدر أعلى الصفحة أثناء التمرير */
+
+    top: 0;
+    left: 0;
+    right: 0;
+    /* جعله يمتد بعرض الشاشة بالكامل */
+
+    background-color: rgba(250, 252, 253, 0.95);
+    /* خلفية فاتحة شبه شفافة مناسبة للتصميم العربي العصري */
+
+    backdrop-filter: blur(8px);
+    /* تأثير ضبابي أنيق للخلفية */
+
+    z-index: 100;
+    /* ضمان بقاء الهيدر فوق جميع العناصر */
+
+    border-bottom: 1px solid var(--color-border);
+    /* خط سفلي خفيف للفصل البصري */
+}
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* توزيع الشعار والقائمة بشكل متوازن */
+
+    height: 4.5rem;
+    /* زيادة الارتفاع قليلاً ليكون مريحًا للخطوط العربية */
+}
+
+.logo {
+    font-family: "Tajawal", "Cairo", sans-serif;
+    /* استخدام خط عربي واضح في حال لم يتم تعريف الخط */
+
+    font-size: 1.35rem;
+    /* تكبير بسيط لأن الشعار بالعربية يحتاج مساحة أكبر */
+
+    color: var(--color-text);
+}
+
+.nav ul{
+    display: flex !important;
+    gap: 1.75rem;
+    list-style: none !important;
+    /* زيادة المسافة بين الروابط لتناسب القراءة العربية */
+    list-style: none;
+}
+
+.nav-link {
+    font-size: 1rem;
+    /* تكبير بسيط للخط ليكون أوضح بالعربية */
+
+    color: var(--color-text-light);
+    padding: 0.25rem 0.5rem;
+    /* إضافة بادينق خفيف يجعل الروابط أسهل للنقر */
+}
+
+.nav-link:hover {
+    color: var(--color-text);
+    /* تغيير اللون عند التمرير */
+}
+
+.nav-toggle {
+    display: none;
+    /* إخفاء زر القائمة في الشاشات الكبيرة */
+
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    padding: 0.5rem;
+    /* زيادة البادينق ليكون أسهل للاستخدام على الهواتف */
+}
+
+.nav-toggle span {
+    display: block;
+    width: 26px;
+    /* زيادة العرض قليلاً لتناسب الاتجاه العربي */
+
+    height: 3px;
+    /* زيادة السماكة لتكون أوضح */
+
+    background-color: var(--color-text);
+    margin: 6px 0;
+    /* مسافات أكبر بين الخطوط */
+
+    transition: 0.2s;
+}
+
+.about,
+.work,
+.contact{
+    height: 1000px;
+    background-color: lightcoral;
+}
+.testimonals,
+.services {
+    height: 1000px;
+    background-color: lightblue;
+}
